@@ -101,7 +101,8 @@ def test_dialectic_defends_an_independent_antithesis_before_comparison() -> None
     result = server.build_countercheck(trigger="dialectic", current_claim="Keep path A")
     instruction = result["instruction"]
     assert instruction.index("A / THESIS") < instruction.index("B / ANTITHESIS")
-    assert instruction.index("B / ANTITHESIS") < instruction.index("C / DECISION")
+    assert instruction.index("B / ANTITHESIS") < instruction.index("B2 / DEVELOPMENT")
+    assert instruction.index("B2 / DEVELOPMENT") < instruction.index("C / DECISION")
     assert "independently framed rival understanding" in instruction
     assert "advocate" in instruction
     assert "Do not merely list faults" in instruction
@@ -191,3 +192,26 @@ def test_countercheck_guidance_requests_new_rival_without_forcing_novelty() -> N
     assert "never invent novelty or force disagreement" in prompt
     assert dialectic["same_thread_same_model"] is True
     assert dialectic["automatic_effect"] is False
+
+
+def test_productive_dialectic_develops_emergent_options_before_decision() -> None:
+    instruction = server.build_countercheck(
+        trigger="dialectic", current_claim="The current path is necessary"
+    )["instruction"]
+    development = instruction.split("B2 / DEVELOPMENT:")[1].split("C / DECISION:")[0]
+    for phrase in (
+        "working hypothesis", "practical and systemic consequences",
+        "removed or reversed", "new option", "reframed problem",
+        "conditional strategy", "credible emergent possibility before choosing",
+        "hypothetical consequences from established facts", "without inventing novelty",
+    ):
+        assert phrase in development
+    assert "any emergent options" in instruction.split("C / DECISION:")[1]
+
+
+def test_dialectic_discovery_guidance_in_registered_metadata() -> None:
+    registered = server.mcp._tool_manager.get_tool("gegenprobe")
+    assert "Prefer dialectic when changing perspective" in registered.description
+    assert "overly easy agreement with the user" in registered.description
+    assert "possibilities arising from the tension before deciding" in registered.description
+    assert "Never manufacture disagreement" in registered.description

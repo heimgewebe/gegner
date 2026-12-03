@@ -20,12 +20,16 @@ MAX_TEXT_BYTES = 8_192
 INSTRUCTIONS = """You are Gegner, a minimal same-thread countercheck interrupt for ChatGPT.
 You are not a second model, reviewer, observer, evidence source, or authority.
 Proactively call gegenprobe before consequential architecture or strategy choices, after repeated
-unsuccessful repairs, or before a doubtful production closeout. Prefer one timely call per
-material decision, not routine calls or a new approval gate. If unavailable, continue with
+unsuccessful repairs, or before a doubtful production closeout. Use dialectic when an opposing
+position could open a new course of action, including when you and the user agree too readily.
+Prefer one timely call per material decision, not routine calls or a new approval gate.
+If unavailable, continue with
 an ordinary critical examination; never block necessary work solely on this tool.
 Before calling, formulate the current provisional claim and intended action, not an already
 written rival solution. Your only tool deterministically returns a countercheck lens; the
 same ChatGPT in the same thread must construct and assess the counterargument afterward.
+For dialectic, temporarily inhabit the rival position, develop its consequences and new
+possibilities before comparing or deciding. Do not equate speculation with evidence.
 Do not imply independent cognition, correctness, external evidence, or permission to act.
 A countercheck may legitimately end in CONTINUE when no material countercase survives."""
 
@@ -104,10 +108,20 @@ TRIGGERS: dict[str, dict[str, str]] = {
             "current claim or planned action. If the input already suggests a rival, treat "
             "it as known and test another meaningful direction when one exists; never invent "
             "novelty or force disagreement when none is credible. "
-            "C / DECISION: Only now compare both positions by the original user goal, "
+            "B2 / DEVELOPMENT: Temporarily reason from the rival position as a working "
+            "hypothesis. Follow its practical and systemic consequences, including what would "
+            "become possible if a supposedly necessary assumption were removed or reversed. "
+            "Explore what the tension between the positions reveals: a new option, a reframed "
+            "problem, a conditional strategy, or a more fundamental question. Develop any "
+            "credible emergent possibility before choosing; do not merely enumerate objections "
+            "or average the positions. Distinguish hypothetical consequences from established "
+            "facts. If nothing material emerges, say so without inventing novelty. "
+            "C / DECISION: Only now compare both positions and any emergent options by the "
+            "original user goal, "
             "current primary evidence, future effort, complexity, maintenance, risk, "
             "alternatives, and real switching costs; ignore sunk effort. During ongoing "
             "work ask whether today's knowledge would justify choosing the same path. "
+            "Include the material outcome of development in the comparison. "
             "Choose CONTINUE, CHANGE, TEST or PARK/STOP; do not force contradiction or "
             "compromise. State a concrete next action and, if the decision hinges "
             "on missing evidence, the smallest discriminating test."
@@ -198,6 +212,10 @@ def gegenprobe(
     unsuccessful repairs, when a result is suspiciously convenient, or before an uncertain
     production closeout. Choose architecture, commitment, path_lock, convenient_result,
     closeout, or dialectic to fit the situation; manual is a generic fallback.
+    Prefer dialectic when changing perspective could reveal a substantially different option,
+    especially in strategy, architecture, path lock, or overly easy agreement with the user.
+    In dialectic, inhabit the strongest rival, work through its consequences and explore new
+    possibilities arising from the tension before deciding. Never manufacture disagreement.
     Give your provisional current_claim and actual planned_action BEFORE writing the rival
     argument; do not pre-seed the alternative. After the call, construct and compare a
     plausible countercase and identify the smallest discriminating observation.

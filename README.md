@@ -47,8 +47,14 @@ For `dialectic`, the required return is `thesis`, `antithesis`, `comparison`,
 and `disposition`, in that order. First identify the original goal and established state.
 Next advocate a plausible rival problem framing or action strategy on its own terms,
 including its supporting evidence and real weaknesses; do not immediately rebut it.
-Only then compare approaches against the original goal, evidence, future cost, risk
-and maintenance. In long-running work, ask whether the same path would be chosen
+Temporarily adopt that rival as a working hypothesis and develop its practical and systemic
+consequences. Examine the tension between the two positions for new options, reframings,
+conditional strategies, or fundamental questions. Develop credible emergent possibilities;
+do not manufacture novelty, average positions, or confuse hypothetical consequences with facts.
+Use `dialectic` when a change of perspective could expand the solution space, including overly
+easy agreement with the user. For narrow factual verification prefer a targeted countercheck.
+Only then compare approaches and emergent possibilities against the original goal, evidence,
+future cost, risk and maintenance. Include the material outcome of development in the comparison. In long-running work, ask whether the same path would be chosen
 from today's state. Simplification, continuation, testing, change and stopping are
 legitimate outcomes; no contrived dispute or compulsory synthesis is required.
 
